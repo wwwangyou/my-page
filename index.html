@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王友 · 网络工程师个人主页</title>
+<style>
+/* ========== Reset & Base ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-snap-type: y proximity; min-height: 100%; }
+body {
+  position: relative;
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", "Noto Sans SC", sans-serif;
+  color: #1f2d3d;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 24px;
+  background: linear-gradient(160deg, #f8fafc 0%, #ffffff 45%, #cfe0f5 100%);
+  min-height: 100vh;
+}
+/* 全局光斑 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 45% 35% at 18% 8%, rgba(255,255,255,0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 88% 90%, rgba(255,255,255,0.45) 0%, transparent 55%);
+}
+body > * { position: relative; z-index: 1; }
+
+/* ========== 模式特征：整屏滚动吸附 + 视觉叙事 ========== */
+.slide {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 64px;
+  margin: 16px 0;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(15,30,51,0.08);
+}
+.slide h1 { font-size: 42px; color: #0f1e33; font-weight: 800; margin: 0 0 24px 0; line-height: 1.3; }
+.slide h2 { font-size: 32px; color: #0f1e33; font-weight: 700; margin: 0 0 20px 0; }
+.slide h3 { font-size: 20px; color: #0f1e33; font-weight: 700; margin: 0 0 10px 0; }
+.slide p  { font-size: 18px; color: #1f2d3d; line-height: 1.8; margin: 0 0 16px 0; }
+.slide li { font-size: 18px; color: #1f2d3d; line-height: 1.8; margin-bottom: 12px; }
+.slide .accent-line {
+  width: 64px; height: 4px; background: #3b82f6; border-radius: 2px; margin: 0 0 24px 0;
+}
+
+/* ========== Hero/CTA：整屏深色渐变 + 白字 ========== */
+.slide.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e3a5f 0%, #3b82f6 50%, #4f8ef7 100%);
+  color: #ffffff;
+  text-align: center;
+  align-items: center;
+}
+.slide.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 18% 82%, rgba(255,255,255,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 40% at 82% 18%, rgba(255,255,255,0.08) 0%, transparent 55%);
+  pointer-events: none;
+}
+.slide.hero > * { position: relative; z-index: 1; }
+.slide.hero h1 { color: #ffffff; }
+.slide.hero h2 { color: #ffffff; }
+.slide.hero p  { color: rgba(255,255,255,0.88); }
+.slide.hero .accent-line { background: rgba(255,255,255,0.85); }
+
+/* 徽章 */
+.badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+/* ========== stat（浅底块） ========== */
+.stat {
+  flex: 1;
+  text-align: center;
+  padding: 32px;
+  background: #f4f7fb;
+  border-radius: 12px;
+}
+.stat .num { font-size: 48px; color: #3b82f6; font-weight: 800; line-height: 1.1; }
+.stat .label { font-size: 16px; color: #5b6b80; margin-top: 8px; }
+
+/* ========== 技能卡片 ========== */
+.skill-card {
+  flex: 1;
+  background: #f4f7fb;
+  border: 1px solid #dbe4ef;
+  border-radius: 12px;
+  padding: 24px;
+  transition: box-shadow 0.2s;
+}
+.skill-card:hover { box-shadow: 0 6px 18px rgba(59,130,246,0.15); }
+.skill-card .icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: #e8f0fe;
+  color: #2563eb;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.skill-card p { font-size: 15px; color: #5b6b80; margin: 0; }
+
+/* 技能标签胶囊 */
+.chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.chip {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: #eef5ff;
+  border: 1px solid #dbe4ef;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ========== timeline ========== */
+.timeline { list-style: none; padding: 0; width: 100%; }
+.timeline li {
+  position: relative;
+  padding-left: 28px;
+  padding-bottom: 20px;
+  border-left: 3px solid #e8f0fe;
+  margin-left: 6px;
+}
+.timeline li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: -9px; top: 5px;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 2px solid #f4f7fb;
+  box-shadow: 0 0 0 2px #e8f0fe;
+}
+.timeline strong { font-size: 20px; color: #2563eb; }
+.timeline p { font-size: 17px; color: #1f2d3d; margin: 4px 0 0 0; line-height: 1.6; }
+.timeline .meta { font-size: 13px; color: #5b6b80; margin-top: 4px; }
+
+/* ========== 联系方式行 ========== */
+.contact-row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 8px; }
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: #ffffff;
+  font-size: 16px;
+  text-decoration: none;
+}
+.contact-item:hover { background: rgba(255,255,255,0.28); }
+
+/* ========== 响应式 ========== */
+@media screen and (max-width: 600px) {
+  body { padding: 16px !important; }
+  .slide { min-height: auto; padding: 32px 24px; }
+  .slide h1 { font-size: 30px; }
+  .slide h2 { font-size: 24px; }
+  .slide p, .slide li { font-size: 16px; }
+  [data-cols], [data-layout="row"] { flex-direction: column !important; }
+}
+
+/* ========== 打印优化 ========== */
+@media print {
+  body {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #f4f7fb;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body::before { display: none; }
+  .slide {
+    min-height: auto;
+    page-break-after: always;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 32px 24px;
+  }
+  .slide:last-child { page-break-after: auto; }
+  section { break-inside: auto !important; }
+}
+</style>
+</head>
+<body class="mode-deck" data-palette="ink-blue">
+
+  <!-- ===== Hero Banner ===== -->
+  <section class="title slide hero">
+    <span class="badge">NETWORK ENGINEER</span>
+    <h1>王友</h1>
+    <div class="accent-line" style="margin:0 auto 24px;"></div>
+    <p style="font-size:22px;">网络工程师 · 专注构建稳定、安全、高效的企业网络</p>
+    <p style="font-size:16px;margin-top:12px;">路由交换 · 网络安全 · 云网融合 · 运维自动化</p>
+  </section>
+
+  <!-- ===== 关于我 ===== -->
+  <section class="slide">
+    <h2>关于我</h2>
+    <div class="accent-line"></div>
+    <p class="paragraph">我是一名网络工程师，长期从事企业级网络的规划、建设与运维工作，熟悉从园区网、数据中心到广域网的全栈网络架构。我相信好的网络是"看不见的网络"——让业务无感、让故障无处遁形、让变更可预期。</p>
+    <ul class="list" style="list-style:none;padding:0;">
+      <li style="padding-left:24px;position:relative;">▸ 擅长大规模网络架构设计与割接实施，注重方案的可演进性与风险控制</li>
+      <li style="padding-left:24px;position:relative;">▸ 熟悉主流厂商设备（华为、思科、H3C）与开源网络工具生态</li>
+      <li style="padding-left:24px;position:relative;">▸ 倡导"网络即代码"理念，持续推进网络运维自动化与可观测性建设</li>
+    </ul>
+  </section>
+
+  <!-- ===== 专业技能 ===== -->
+  <section class="slide">
+    <h2>专业技能</h2>
+    <div class="accent-line"></div>
+    <div data-cols="4" data-layout="row" style="display:flex;gap:20px;width:100%;align-items:stretch;">
+      <div class="skill-card">
+        <div class="icon">⇄</div>
+        <h3>路由与交换</h3>
+        <p>OSPF / BGP / IS-IS、VLAN 与 STP、VXLAN 与 EVPN、SD-WAN 组网与流量调优</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🛡</div>
+        <h3>网络安全</h3>
+        <p>防火墙策略与 NAT、IPSec/SSL VPN、零信任接入、网络分段与等保合规</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">☁</div>
+        <h3>云网融合</h3>
+        <p>数据中心网络（Spine-Leaf）、云专线与混合云组网、负载均衡与网络虚拟化</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">⚙</div>
+        <h3>运维自动化</h3>
+        <p>Python / Ansible 批量配置、Zabbix / Prometheus 监控、Netmiko 与 NETCONF 自动化</p>
+      </div>
+    </div>
+    <div style="margin-top:24px;">
+      <h3 style="color:#0f1e33;font-size:17px;">常用技术栈</h3>
+      <div class="chip-row">
+        <span class="chip">BGP</span>
+        <span class="chip">OSPF</span>
+        <span class="chip">VXLAN</span>
+        <span class="chip">SD-WAN</span>
+        <span class="chip">MPLS VPN</span>
+        <span class="chip">Firewall</span>
+        <span class="chip">零信任</span>
+        <span class="chip">Python</span>
+        <span class="chip">Ansible</span>
+        <span class="chip">eBPF</span>
+        <span class="chip">Wireshark</span>
+        <span class="chip">Linux</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 关键数字 ===== -->
+  <section class="slide">
+    <h2>从业数据</h2>
+    <div class="accent-line"></div>
+    <div data-cols="4" data-layout="row" style="display:flex;gap:24px;width:100%;">
+      <div class="stat">
+        <div class="num">10+</div>
+        <div class="label">年网络从业经验</div>
+      </div>
+      <div class="stat">
+        <div class="num">50+</div>
+        <div class="label">主导交付网络项目</div>
+      </div>
+      <div class="stat">
+        <div class="num">99.99%</div>
+        <div class="label">核心网络可用性</div>
+      </div>
+      <div class="stat">
+        <div class="num">5×</div>
+        <div class="label">专业认证（HCIE / CCNP 等）</div>
+      </div>
+    </div>
+    <aside class="callout" data-variant="tip" style="background:#eef5ff;border-left:4px solid #3b82f6;padding:16px 24px;border-radius:8px;margin-top:28px;">
+      <p style="margin:0;font-size:15px;color:#5b6b80;">※ 以上为示例数据，请提供真实的工作年限、项目数量与认证信息，我来替换更新。</p>
+    </aside>
+  </section>
+
+  <!-- ===== 项目经历 ===== -->
+  <section class="slide">
+    <h2>代表项目经历</h2>
+    <div class="accent-line"></div>
+    <ol class="timeline">
+      <li>
+        <strong>集团总部园区网改造项目</strong>
+        <p>主导 3000+ 信息点园区网重构：核心万兆堆叠 + 接入万兆上联，部署无线 AC+AP 全覆盖与有线无线一体化认证，割接窗口内零业务中断完成迁移。</p>
+        <div class="meta">角色：项目负责人 · 技术：VLAN/STP、DHCP Snooping、802.1X</div>
+      </li>
+      <li>
+        <strong>两地三中心数据中心网络建设</strong>
+        <p>设计 Spine-Leaf 架构数据中心网络，VXLAN+EVPN 实现大二层互通与虚拟机跨中心热迁移，配套双活网关与 BGP 路由策略优化。</p>
+        <div class="meta">角色：架构设计 · 技术：VXLAN、EVPN、MP-BGP、MLAG</div>
+      </li>
+      <li>
+        <strong>全网运维自动化平台落地</strong>
+        <p>基于 Python + Ansible 构建网络配置自动化流水线，覆盖 200+ 台设备的批量巡检、配置备份与基线核查，日常变更耗时从小时级降至分钟级。</p>
+        <div class="meta">角色：核心开发 · 技术：Python、Ansible、Git、Zabbix</div>
+      </li>
+      <li>
+        <strong>SD-WAN 广域网重构</strong>
+        <p>为 20+ 分支机构部署 SD-WAN 组网，实现多链路智能选路与应用级 QoS，分支开通周期由两周缩短至两天，专线成本下降约 40%。</p>
+        <div class="meta">角色：方案与实施 · 技术：SD-WAN、IPSec、QoS、零信任接入</div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== 尾页/联系方式 ===== -->
+  <section class="title end_page slide hero">
+    <h1>欢迎交流合作</h1>
+    <div class="accent-line" style="margin:0 auto 24px;"></div>
+    <p style="font-size:20px;">网络架构设计 · 疑难故障排查 · 网络自动化 · 技术咨询</p>
+    <div class="contact-row" style="margin-top:28px;">
+      <span class="contact-item">✉ wangyou@example.com</span>
+      <span class="contact-item">☎ 138-XXXX-XXXX</span>
+      <span class="contact-item">⌂ 中国 · XX市</span>
+    </div>
+    <p style="font-size:14px;margin-top:24px;color:rgba(255,255,255,0.65);">※ 联系方式为占位示例，请提供真实信息后由我更新</p>
+  </section>
+
+</body>
+</html>
